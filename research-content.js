@@ -66,8 +66,8 @@
   };
   const publishedCases={
     study:[
-      {id:'1',title:profiles['study/1'].lead,description:'방향 판단과 AI 학습 실행상담을 반영한 R4 1년차 분석입니다. 전체 11쪽을 읽으실 수 있습니다.'},
-      {id:'2',title:profiles['study/2'].lead,description:'방향 판단과 AI 학습 실행상담을 반영한 R4 4년차 분석입니다. 전체 10쪽을 읽으실 수 있습니다.'},
+      {id:'1',title:profiles['study/1'].lead,description:'2026년 병오년 1년차 보완 분석입니다. 전체 11쪽을 읽으실 수 있습니다.'},
+      {id:'2',title:profiles['study/2'].lead,description:'2029년 기유년 4년차 보완 분석입니다. 전체 10쪽을 읽으실 수 있습니다.'},
       {id:'3',title:profiles['study/3'].lead,description:'2031년 최종 6년차 보완본입니다. 1년차 기준을 바탕으로 6년의 흐름을 종합해 확인합니다. 전체 12쪽을 읽으실 수 있습니다.'}
     ],
     timing:[{id:'1',title:'신유대운과 2026년 병오세운 사례',description:'일반인용 16쪽과 전문가용 25쪽을 차례로 읽으실 수 있습니다.'}]
@@ -130,7 +130,7 @@
     const info=documentExamples[key],example=section(options.heading||'<예제>');example.id=key+'-example';example.classList.add('document-example');
     example.append(el('h3','document-example-title',info.title));
     if(options.description)paragraph(example,options.description);
-    if(info.pdfHref){paragraph(example,'출생정보를 가린 공개용 PDF입니다. 아래 링크에서 전체 문서를 열거나 내려받으실 수 있습니다.','document-example-guide');const downloads=el('p','research-actions'),open=el('a','teal-button','출생정보 가림 PDF 열기'),download=el('a','teal-button','PDF 다운로드');open.href=info.pdfHref;open.target='_blank';open.rel='noopener';download.href=info.pdfHref;download.download='';downloads.append(open,download);example.append(downloads);host.append(example);return example;}
+    if(info.pdfHref){const isStudyCase=key.startsWith('study-case-');paragraph(example,isStudyCase?'이 사례 PDF에는 분석에 필요한 출생정보와 명조가 포함되어 있습니다. 아래 링크에서 전체 문서를 열거나 내려받으실 수 있습니다.':'출생정보를 가린 공개용 PDF입니다. 아래 링크에서 전체 문서를 열거나 내려받으실 수 있습니다.','document-example-guide');const downloads=el('p','research-actions'),open=el('a','teal-button',isStudyCase?'사례 PDF 열기':'출생정보 가림 PDF 열기'),download=el('a','teal-button','PDF 다운로드');open.href=info.pdfHref;open.target='_blank';open.rel='noopener';download.href=info.pdfHref;download.download='';downloads.append(open,download);example.append(downloads);host.append(example);return example;}
     paragraph(example,'아래에서 원고 전체를 바로 읽으실 수 있습니다. 글씨가 작으면 해당 쪽을 누른 뒤 ‘글씨 크게 보기’를 선택하세요.','document-example-guide');
     const pages=el('div','document-pages');
     for(let page=1;page<=info.count;page++){
@@ -182,13 +182,11 @@
     const evidence=section('실제 경험을 이렇게 기록해 보세요');
     table(evidence,'잠재적성과 실제 배움의 경험을 대조하기',['관찰할 내용','기록할 질문'],[['관심·탐색','평가가 없어도 찾아본 주제와 스스로 넓혀 본 자료는 무엇인가요?'],['지속·재도전','흥미가 줄거나 어려움이 생긴 뒤에도 다시 선택한 활동은 무엇인가요?'],['행동·결과물','문제풀이·제작·실험·설명 가운데 무엇을 완성하고 수정했나요?'],['적합·성과','잘하는 활동과 다시 하고 싶은 활동이 같은가요? 학교생활과 선택에서 어떤 차이가 나타났나요?']]);
     paragraph(evidence,'묵공 주석: 출생기반 잠재분석과 실제 행동증거를 구별한 뒤 함께 읽습니다. 외부 진로 연구는 관심·행동·선택·성과를 확인하는 과정의 참고자료로 활용하며, 출생기반 판정식의 직접 근거와는 구별합니다.','research-source');host.append(evidence);
-    paragraph(host,'묵공 주석: 2026년 10월 14일 제공 원고 기준 — 1년차·4년차 R4와 최종 6년차 R3 사례를 게시합니다. 실행과 재검증의 결과는 학생의 실제 기록을 통해 별도로 확인합니다.','research-source');
+    paragraph(host,'세 사례에는 1년차·4년차·최종 6년차 분석이 담겨 있습니다. 실행과 재검증의 결과는 학생의 실제 기록을 통해 별도로 확인합니다.','research-source');
   }
   function studyCase(host,id) {
     const entry=publishedCases.study.find(item=>item.id===id);
     renderDocumentExample(host,'study-case-'+id,{heading:'<사례 '+id+'>',description:entry.description});
-    const revision=id==='3'?'R3':'R4';
-    paragraph(host,'묵공 주석: 2026년 10월 14일 제공한 '+revision+' 원고를 전체 게시하였습니다. 분석 내용과 편집은 업로드한 PDF를 기준으로 보존하였습니다.','research-source');
   }
   function naming(host) {
     renderIntroduction(host,'naming');
