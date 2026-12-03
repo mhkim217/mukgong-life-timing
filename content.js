@@ -25,6 +25,7 @@
     'mentoring/season-length':{title:'사계절의 길이(천문학적 길이)',lead:'천문학 주제를 통해 개념을 구분하고 근거를 확인하는 AI 연구 보조 과정을 살펴봅니다.',paragraphs:[]},
     'mentoring/seasonal-terms':{title:'24절기의 개념',lead:'태양의 황경을 기준으로 나누는 24절기의 원리와 달력에서의 쓰임을 살펴봅니다.',paragraphs:[]},
     'mentoring/seasonal-foods':{title:'24절기별 제철 음식',lead:'절기와 제철 식재료의 관계, 전통 음식문화와 안전한 식생활을 함께 살펴봅니다.',paragraphs:[]},
+    'one-to-one':{title:'1:1 상담실',lead:'질문을 이메일로 보내고 개별 답변을 주고받는 공간입니다.',paragraphs:[]},
     contact:{title:'고객센터 · 상담 접수',lead:'학업·적성, 대운·세운, 작명 상담을 이메일로 접수합니다.',paragraphs:[],links:[['mhkim@paran.com','mailto:mhkim@paran.com'],['이용약관','terms.html'],['개인정보처리방침','privacy.html'],['데이터 삭제 안내','data-deletion.html']]},
     exchange:{title:'환율 안내',lead:'미국 달러·유로·엔·위안의 원화 환율을 기준일과 함께 확인합니다.',paragraphs:[]},
     visitors:{title:'방문 현황',lead:'오늘과 누적 방문 횟수를 한국 시간 기준으로 안내합니다.',paragraphs:[]}
@@ -70,6 +71,40 @@
     }
     if (Object.hasOwn(window.MukgongResearch.profiles,key) || key === 'mentoring/season-length' || key === 'mentoring/seasonal-terms' || key === 'mentoring/seasonal-foods') window.MukgongResearch.renderArticle(copy,key);
     if (key === 'exchange' || key === 'visitors') window.MukgongMetrics.renderDetail(copy,key);
+    if (key === 'one-to-one') {
+      const lead=document.createElement('p');
+      lead.textContent='문의 분야와 질문을 적고 아래 버튼을 누르면 이메일 작성 창이 열립니다. 내용을 확인한 뒤 직접 보내기를 선택해 주세요.';
+      copy.append(lead);
+      const privacy=document.createElement('aside');privacy.className='research-note';
+      const privacyTitle=document.createElement('h2');privacyTitle.textContent='비공개 문의 안내';privacy.append(privacyTitle);
+      const privacyText=document.createElement('p');
+      privacyText.textContent='이 홈페이지에는 게시글·댓글을 저장하는 회원제 게시판이 없습니다. 따라서 이미지의 자물쇠 비밀댓글 방식은 적용할 수 없습니다. 문의와 답변은 공개 게시글로 올리지 않고 이메일로 주고받습니다.';
+      privacy.append(privacyText);
+      const dataText=document.createElement('p');
+      dataText.textContent='이 화면의 질문 내용은 홈페이지 서버에 저장되지 않습니다. 이메일 작성 창으로 옮겨진 뒤에는 사용하시는 이메일 서비스에서 처리됩니다. 상담에 꼭 필요한 정보만 적고 주민등록번호·신분증·상세주소는 보내지 마세요.';
+      privacy.append(dataText);copy.append(privacy);
+      const form=document.createElement('form');form.className='one-to-one-form';
+      const categoryLabel=document.createElement('label');categoryLabel.textContent='문의 분야';
+      const category=document.createElement('select');category.name='category';category.setAttribute('aria-label','문의 분야');
+      [['작명','작명'],['학업·적성','학업·적성'],['대운·세운','대운·세운'],['기타','기타']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;category.append(option);});
+      categoryLabel.append(category);
+      const questionLabel=document.createElement('label');questionLabel.textContent='질문 내용';
+      const question=document.createElement('textarea');question.name='question';question.required=true;question.maxLength=1500;question.rows=7;question.placeholder='궁금한 내용을 적어 주세요. (최대 1,500자)';questionLabel.append(question);
+      const submit=document.createElement('button');submit.type='submit';submit.className='teal-button';submit.textContent='이메일로 비공개 문의 작성';
+      const status=document.createElement('p');status.className='one-to-one-status';status.setAttribute('role','status');
+      form.append(categoryLabel,questionLabel,submit,status);
+      form.addEventListener('submit',event=>{
+        event.preventDefault();
+        const text=question.value.trim();
+        if(!text){question.focus();return;}
+        const subject='[묵공오행연구소 1:1 문의] '+category.value;
+        const body='문의 분야: '+category.value+'\n\n질문:\n'+text+'\n\n※ 이메일로 답변을 부탁드립니다.';
+        status.textContent='이메일 작성 창이 열리면 수신인과 내용을 확인한 뒤 보내기를 눌러 주세요.';
+        window.location.href='mailto:mhkim@paran.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      });
+      copy.append(form);
+      const timing=document.createElement('p');timing.textContent='문의 확인 후 통상 1주일 이내에 접수 여부와 필요한 보완 사항을 이메일로 안내합니다. 분석 범위와 결과 제공 일정은 문의 내용을 확인한 뒤 별도로 협의합니다.';copy.append(timing);
+    }
     if (key === 'contact' || key === 'intake') {
       // 묵공 주석: 신청 내용 확인 후 비용·범위·일정을 협의하며 자동 접수·결제하지 않습니다.
       const heading=document.createElement('h2');heading.textContent='상담 접수 절차';copy.append(heading);
