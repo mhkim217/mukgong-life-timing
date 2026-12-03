@@ -656,3 +656,9 @@ body.mentoring-article-page .detail-copy .mentoring-article{margin-top:74px}
 .mentoring-figure{max-width:643px;margin:24px auto}
 .mentoring-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .mentoring-figure figcaption{font-size:18px;line-height:1.65;color:var(--muted);margin-top:8px}
+.one-to-one-form{display:grid;gap:16px;margin:22px 0}
+.one-to-one-form label{display:grid;gap:6px;font-weight:700}
+.one-to-one-form select,.one-to-one-form textarea{width:100%;font:inherit;font-size:20px;line-height:1.6;color:var(--navy);background:#fff;border:1px solid #b8cad7;border-radius:8px;padding:10px 12px}
+.one-to-one-form textarea{min-height:180px;resize:vertical}
+.one-to-one-form select:focus-visible,.one-to-one-form textarea:focus-visible{outline:3px solid #448dc3;outline-offset:3px}
+.one-to-one-status{font-size:17px;color:var(--muted)}
