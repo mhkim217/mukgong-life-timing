@@ -33,9 +33,10 @@
       const row = document.createElement('li');
       const link = document.createElement('a');link.href = noticeUrl(entry);
       const number = document.createElement('span');number.className = 'notice-number';number.textContent = `${index + 1}.`;
-      const title = document.createElement('span');title.className = 'notice-subject';title.textContent = entry.title;
+      const title = document.createElement('span');title.className = 'notice-subject';
+      const titleText = document.createElement('span');titleText.className = 'notice-subject-text';titleText.textContent = entry.title;
       const date = document.createElement('time');date.dateTime = entry.date;date.textContent = formatDate(entry.date);
-      link.append(number,title,date);row.append(link);list.append(row);
+      title.append(titleText,date);link.append(number,title);row.append(link);list.append(row);
     });container.append(list);
   }
   function renderDetail(container, entry) {
