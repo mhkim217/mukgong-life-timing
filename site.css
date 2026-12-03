@@ -26,6 +26,7 @@
 .notice-list{list-style:none;margin:0;padding:0}
 .notice-list li+li{border-top:1px solid #e1eaf0}
 .notice-list a{display:flex;align-items:center;gap:7.5px;min-height:24px;padding:3.75px 0;font-size:19.5px;line-height:1.4}
+.notice-number{flex:0 0 27px;text-align:center;font-size:16.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .notice-tag{flex-shrink:0;font-size:16.5px;font-weight:700;color:var(--teal)}
 .notice-subject{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .notice-list time{flex-shrink:0;font-size:16.5px;color:#738598;font-variant-numeric:tabular-nums}
@@ -43,6 +44,7 @@
 .app-service-link .icon{width:12.75px;height:12.75px}
 .board-notices .notice-list a{font-size:22.5px;padding:9.75px 0;min-height:39px}
 .board-notices .notice-list time{font-size:18px}
+.board-notices .notice-number{flex-basis:36px;font-size:18px}
 .board-notices .notice-empty{padding:18px;border:1px solid var(--line);border-radius:10px;background:#f7fbfd;font-size:22.5px}
 .notice-date{font-size:19.5px;color:var(--muted);margin:0 0 15px!important}
 .notice-back{display:inline-block;margin-top:18px;font-size:21px}
