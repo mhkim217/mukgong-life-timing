@@ -33,10 +33,9 @@
       const row = document.createElement('li');
       const link = document.createElement('a');link.href = noticeUrl(entry);
       const number = document.createElement('span');number.className = 'notice-number';number.textContent = `${index + 1}.`;
-      const tag = document.createElement('span');tag.className = 'notice-tag';tag.textContent = '공지';
       const title = document.createElement('span');title.className = 'notice-subject';title.textContent = entry.title;
       const date = document.createElement('time');date.dateTime = entry.date;date.textContent = formatDate(entry.date);
-      link.append(number,tag,title,date);row.append(link);list.append(row);
+      link.append(number,title,date);row.append(link);list.append(row);
     });container.append(list);
   }
   function renderDetail(container, entry) {
