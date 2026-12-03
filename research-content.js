@@ -188,8 +188,30 @@
     const entry=publishedCases.study.find(item=>item.id===id);
     renderDocumentExample(host,'study-case-'+id,{heading:'<사례 '+id+'>',description:entry.description});
   }
+  const namingProcess=[
+    ['의뢰 목적과 기본정보 확인','성별, 성씨와 성씨 한자, 출생일시와 양력·음력 여부를 확인합니다. 신생아 작명인지 개명인지, 현재 이름이 있는지, 가족이 희망하는 이름과 담고 싶은 뜻도 함께 살펴봅니다.'],
+    ['적용할 획수 기준과 조합 확정','성씨와 성별에 맞는 획수 기준을 먼저 정하고, 이번 작명에서 적용할 성씨·중간 글자·끝 글자의 조합을 확정합니다. 획수 기준은 여러 방식이 있으므로 어떤 기준을 사용하는지 먼저 밝힙니다.'],
+    ['인명용 한자와 글자 뜻 검토','법원 인명용 한자에 포함된 글자를 대상으로 획수와 자전의 본뜻, 넓어진 의미, 고전 용례, 긍정적인 뜻과 주의할 뜻을 살핍니다. 발음과 현대 이름에서의 느낌, 다른 글자와의 결합도 함께 검토합니다.'],
+    ['이름 후보 구성','가족이 희망하는 이름을 우선 검토합니다. 정한 획수와 기준에 맞지 않는 경우에는 검토를 마친 한자를 조합해 대안을 제시하고, 후보 수보다 이름 전체의 뜻과 품격을 중요하게 비교합니다.'],
+    ['수리와 고전 근거 풀이','후보별로 주운·부운·외운·총운의 수리 구조를 정리하고, 묵공이 적용하는 81수리 해석과 확인 가능한 고전 수리 자료를 구분하여 풀이합니다. 고전 근거가 중요한 글자는 원문·독음·구절 풀이를 덧붙입니다.'],
+    ['출생 명조와 이름의 조화 검토','음양과 오행, 일간, 계절성, 부족하거나 치우친 요소를 살펴 이름 한자의 오행과 상징적 의미를 비교합니다. 명조 보완에 관한 해석과 수리 길흉은 서로 다른 기준으로 나누어 설명합니다.'],
+    ['후보 비교와 최종 해설','획수 적합성, 인명용 한자 여부, 글자의 뜻, 두 글자의 결합, 발음과 어감, 현대적 이미지를 종합해 후보별 장단점을 정리합니다. 최종 이름의 뜻을 이해하기 쉬운 총론으로 설명하고, 원하시면 출생신고일 택일도 별도로 검토합니다.']
+  ];
   function naming(host) {
     renderIntroduction(host,'naming');
+    const process=section('작명은 다음 순서로 진행합니다');
+    paragraph(process,'작명 기준을 먼저 정하고, 글자 하나의 뜻뿐 아니라 이름 전체의 의미와 소리, 실제 사용 가능 여부까지 차례로 확인합니다.');
+    namingProcess.forEach(([title,text],index)=>{
+      const step=el('section','research-topic');
+      step.append(el('h3','',String(index+1)+'. '+title));
+      paragraph(step,text);
+      process.append(step);
+    });
+    const note=el('aside','research-note');
+    note.append(el('h3','','해석을 읽을 때 참고해 주세요'));
+    paragraph(note,'획수와 오행, 고전 수리의 적용법은 기준에 따라 해석이 달라질 수 있습니다. 이름이 성격이나 삶의 결과를 결정한다고 단정하지 않으며, 전통 이론에 따른 해석과 이름의 실제 뜻·발음에 대한 판단을 나누어 안내합니다.');
+    process.append(note);
+    host.append(process);
     paragraph(host,'아래는 묵공이 작업한 박소현의 작명 총론과 작명 해제 샘플입니다. 글자의 뜻과 획수, 수리와 오행이 이름에 담긴 성장의 방향으로 어떻게 연결되는지 살펴보실 수 있습니다.');
     namingSamples.forEach(sample=>{
       const part=section(sample.name+'('+sample.hanja+')');part.id='naming-'+sample.id;
