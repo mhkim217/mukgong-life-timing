@@ -1,6 +1,7 @@
-// 묵공 주석: 공지 원고가 확정되면 이 목록에 추가합니다. 대문과 게시판은 같은 데이터를 사용합니다.
+// 묵공 주석: 공지는 게시일 순서대로 배열에 추가하며, 화면 번호는 1부터 차례로 부여합니다.
+// 대문과 공지사항 목록은 같은 데이터를 사용합니다.
 // 각 항목: {id:'고유영문ID', title:'제목', date:'YYYY-MM-DD', paragraphs:['본문 문단']}
-// 확인되지 않은 공지·게시일·댓글 수를 예시로 공개하지 않습니다.
+// 확인되지 않은 공지·게시일을 예시로 공개하지 않습니다.
 (() => {
   const entries = [{
     id:'homepage-renewal-20261009',
@@ -13,7 +14,8 @@
       '방문해 주셔서 감사합니다.'
     ]
   }];
-  const ordered = [...entries].sort((a, b) => b.date.localeCompare(a.date));
+  // 새 공지는 기존 항목 뒤에 추가해 번호가 이어지도록 순서를 유지합니다.
+  const ordered = [...entries];
   const formatDate = date => date.replaceAll('-', '.');
   const noticeUrl = entry => `content.html#notice/${encodeURIComponent(entry.id)}`;
   function renderList(container, limit = ordered.length) {
@@ -27,13 +29,14 @@
       empty.append(hint);container.append(empty);return;
     }
     const list = document.createElement('ul');list.className = 'notice-list';
-    ordered.slice(0, limit).forEach(entry => {
+    ordered.slice(0, limit).forEach((entry, index) => {
       const row = document.createElement('li');
       const link = document.createElement('a');link.href = noticeUrl(entry);
+      const number = document.createElement('span');number.className = 'notice-number';number.textContent = `${index + 1}.`;
       const tag = document.createElement('span');tag.className = 'notice-tag';tag.textContent = '공지';
       const title = document.createElement('span');title.className = 'notice-subject';title.textContent = entry.title;
       const date = document.createElement('time');date.dateTime = entry.date;date.textContent = formatDate(entry.date);
-      link.append(tag,title,date);row.append(link);list.append(row);
+      link.append(number,tag,title,date);row.append(link);list.append(row);
     });container.append(list);
   }
   function renderDetail(container, entry) {
