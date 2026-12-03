@@ -28,8 +28,9 @@
 .notice-list a{display:flex;flex-flow:row nowrap;align-items:baseline;gap:10px;width:fit-content;max-width:100%;min-height:24px;padding:3.75px 0;font-size:19.5px;line-height:1.4}
  .notice-number{flex:0 0 auto;text-align:left;font-size:16.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .notice-tag{flex-shrink:0;font-size:16.5px;font-weight:700;color:var(--teal)}
-.notice-subject{min-width:0;flex:0 1 auto;max-width:min(55vw,540px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.notice-list time{flex-shrink:0;font-size:16.5px;color:#738598;font-variant-numeric:tabular-nums}
+.notice-subject{display:flex;align-items:baseline;gap:9px;min-width:0;flex:0 1 auto;max-width:100%}
+.notice-subject-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notice-list time{display:inline-block;flex:0 0 auto;white-space:nowrap;font-size:16.5px;color:#738598;font-variant-numeric:tabular-nums}
 .app-summary{flex:2;display:flex;flex-direction:column;justify-content:center;padding:0 3px}
 .app-eyebrow{font-size:18px;font-weight:700;color:var(--teal);letter-spacing:.025em;margin-bottom:6px}
 .app-summary h2{font-size:clamp(27px,2.31vw,36px);line-height:1.3;letter-spacing:-.055em}
