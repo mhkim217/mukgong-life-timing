@@ -665,3 +665,13 @@ body.mentoring-article-page .detail-copy .mentoring-article{margin-top:74px}
 .one-to-one-form textarea{min-height:180px;resize:vertical}
 .one-to-one-form select:focus-visible,.one-to-one-form textarea:focus-visible{outline:3px solid #448dc3;outline-offset:3px}
 .one-to-one-status{font-size:17px;color:var(--muted)}
+
+/* 묵공 주석: 출판 작업에 올라온 표지와 자서·목차 파일을 본문 흐름에 맞게 표시합니다. */
+.publishing-cover{max-width:427px;margin:26px auto 20px}
+.publishing-cover img{display:block;width:100%;height:auto;border:1px solid #d5e0e6;border-radius:8px;box-shadow:0 8px 24px #091d3f18}
+.publishing-cover figcaption{margin-top:10px;text-align:center;color:var(--muted);font-size:18px}
+.publishing-downloads{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 30px}
+.publishing-file-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border:1px solid #b8cdd6;border-radius:8px;background:#fff;color:var(--teal);font-size:19.5px;font-weight:700;text-decoration:none}
+.publishing-file-link:hover{background:#eaf4f5}
+.publishing-file-link:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:600px){.publishing-cover{max-width:320px}.publishing-file-link{font-size:18px}}
