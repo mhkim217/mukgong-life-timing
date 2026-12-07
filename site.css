@@ -50,6 +50,14 @@
 .notice-date{font-size:19.5px;color:var(--muted);margin:0 0 15px!important}
 .notice-cover{display:block;width:min(100%,340px);height:auto;margin:0 auto 24px}
 .notice-back{display:inline-block;margin-top:18px;font-size:21px}
+.detail-copy .notice-article-heading{margin:32px 0 10px;font-size:27px;line-height:1.4}
+.notice-table th:first-child{width:24%}
+.notice-article-links{margin:12px 0 20px;padding-inline-start:1.3em}
+@media(max-width:600px){
+ .detail-copy .notice-article-heading{font-size:22px}
+ .research-table.notice-table{font-size:16px;line-height:1.55}
+ .notice-table th,.notice-table td{padding:9px 7px}
+}
 /* 묵공 주석: 고전연구 목록과 본문. 표는 모바일에서 영역 안으로 좌우 스크롤합니다. */
 .classic-list{display:grid;gap:13.5px}
 .classic-card{padding:19.5px;border:1px solid #c9e1e6;background:#f7fbfd;border-radius:12px}
