@@ -7,7 +7,6 @@
     timing:{title:'대운·세운',lead:'대운과 세운의 흐름을 분석 사례로 살펴봅니다.',leadInIntroduction:true},
     'study/1':{title:'학업 및 적성 · 사례 1',lead:'학업 및 적성 · 2026년 병오(丙午)년 · 6년 분석의 1년차'},
     'study/2':{title:'학업 및 적성 · 사례 2',lead:'학업 및 적성 · 2029년 기유(己酉)년 · 6년 분석의 4년차'},
-    'study/3':{title:'학업 및 적성 · 사례 3',lead:'학업 및 적성 · 2031년 신해(辛亥)년 · 6년 분석의 최종 6년차'},
     'timing/1':{title:'대운·세운 · 사례 1',lead:'신유대운과 2026년 병오세운 해설'}
   };
   // 묵공 주석: 승인한 홍보 문안과 공개용 분석 안내를 각 분야 상단에 표시합니다.
@@ -58,17 +57,16 @@
   ];
   const documentExamples={
     naming:{title:'박소현 작명 원고',count:9,width:1132,height:1600,prefix:'naming-page-',padding:1},
-    'study-case-1':{title:'학업적성 사례 1 · 2026년 1년차 분석',count:11,width:1224,height:1584,prefix:'study-20261014-case-1-page-',padding:2,extension:'webp',pdfHref:'assets/public-pdfs/study-case-1.pdf?rev=20261201-study-cases-r1'},
-    'study-case-2':{title:'학업적성 사례 2 · 2029년 4년차 분석',count:10,width:1224,height:1584,prefix:'study-20261014-case-2-page-',padding:2,extension:'webp',pdfHref:'assets/public-pdfs/study-case-2.pdf?rev=20261201-study-cases-r1'},
-    'study-case-3':{title:'학업적성 사례 3 · 2031년 최종 6년차 분석',count:12,width:1224,height:1584,prefix:'study-20261014-case-3-page-',padding:2,extension:'webp',pdfHref:'assets/public-pdfs/study-case-3.pdf?rev=20261201-study-cases-r1'},
+    'study-case-1':{title:'학업적성 사례 1 · 2026년 1년차 분석',pdfHref:'assets/public-pdfs/study-case-1.pdf?rev=20261208-mebf-v27'},
+    'study-case-2':{title:'학업적성 사례 2 · 2029년 4년차 분석',pdfHref:'assets/public-pdfs/study-case-2.pdf?rev=20261208-mebf-v27'},
+    'study-parent-guide':{title:'15세 1년차 학업운 보고서 읽는 법',pdfHref:'assets/public-pdfs/study-parent-guide.pdf',openLabel:'학부모 설명서 PDF 열기'},
     'timing-general':{title:'대운·세운 사례 1 · 일반인용',count:25,width:1132,height:1600,prefix:'timing-v15-general-page-',padding:2,extension:'webp',pdfHref:'assets/public-pdfs/timing-case-1-general.pdf'},
     'timing-expert':{title:'대운·세운 사례 1 · 전문가용',count:34,width:1132,height:1600,prefix:'timing-v15-expert-page-',padding:2,extension:'webp',pdfHref:'assets/public-pdfs/timing-case-1-expert.pdf'}
   };
   const publishedCases={
     study:[
-      {id:'1',title:profiles['study/1'].lead,description:'2026년 병오년 1년차 보완 분석입니다. 전체 11쪽을 읽으실 수 있습니다.'},
-      {id:'2',title:profiles['study/2'].lead,description:'2029년 기유년 4년차 보완 분석입니다. 전체 10쪽을 읽으실 수 있습니다.'},
-      {id:'3',title:profiles['study/3'].lead,description:'2031년 최종 6년차 보완본입니다. 1년차 기준을 바탕으로 6년의 흐름을 종합해 확인합니다. 전체 12쪽을 읽으실 수 있습니다.'}
+      {id:'1',title:profiles['study/1'].lead,description:'2012년생의 2026년 15세 1년차 학업운·전공적성 분석입니다. MEBF v2.7을 적용한 보고서 11쪽과 학부모용 설명서 4쪽을 함께 보실 수 있습니다.'},
+      {id:'2',title:profiles['study/2'].lead,description:'2012년생의 2029년 18세 4년차 학업운·전공적성 분석입니다. MEBF v2.7을 적용한 보고서 전체 11쪽을 보실 수 있습니다.'}
     ],
     timing:[{id:'1',title:'신유대운과 2026년 병오세운 사례',description:'일반인용 16쪽과 전문가용 25쪽을 차례로 읽으실 수 있습니다.'}]
   };
@@ -130,7 +128,18 @@
     const info=documentExamples[key],example=section(options.heading||'<예제>');example.id=key+'-example';example.classList.add('document-example');
     example.append(el('h3','document-example-title',info.title));
     if(options.description)paragraph(example,options.description);
-    if(info.pdfHref){const isStudyCase=key.startsWith('study-case-');paragraph(example,isStudyCase?'이 사례 PDF에는 분석에 필요한 출생정보와 명조가 포함되어 있습니다. 아래 링크에서 전체 문서를 열거나 내려받으실 수 있습니다.':'출생정보를 가린 공개용 PDF입니다. 아래 링크에서 전체 문서를 열거나 내려받으실 수 있습니다.','document-example-guide');const downloads=el('p','research-actions'),open=el('a','teal-button',isStudyCase?'사례 PDF 열기':'출생정보 가림 PDF 열기'),download=el('a','teal-button','PDF 다운로드');open.href=info.pdfHref;open.target='_blank';open.rel='noopener';download.href=info.pdfHref;download.download='';downloads.append(open,download);example.append(downloads);host.append(example);return example;}
+    if(info.pdfHref){
+      const isStudyCase=key.startsWith('study-case-');
+      if(!info.openLabel){
+        paragraph(example,isStudyCase?'이 사례 PDF에는 분석에 필요한 출생정보와 명조가 포함되어 있습니다. 아래 링크에서 전체 문서를 열거나 내려받으실 수 있습니다.':'출생정보를 가린 공개용 PDF입니다. 아래 링크에서 전체 문서를 열거나 내려받으실 수 있습니다.','document-example-guide');
+      }
+      const downloads=el('p','research-actions');
+      const open=el('a','teal-button',info.openLabel||(isStudyCase?'사례 PDF 열기':'출생정보 가림 PDF 열기'));
+      const download=el('a','teal-button','PDF 다운로드');
+      open.href=info.pdfHref;open.target='_blank';open.rel='noopener';
+      download.href=info.pdfHref;download.download='';
+      downloads.append(open,download);example.append(downloads);host.append(example);return example;
+    }
     paragraph(example,'아래에서 원고 전체를 바로 읽으실 수 있습니다. 글씨가 작으면 해당 쪽을 누른 뒤 ‘글씨 크게 보기’를 선택하세요.','document-example-guide');
     const pages=el('div','document-pages');
     for(let page=1;page<=info.count;page++){
@@ -178,15 +187,19 @@
       ['5. 실행과 재검증','보완방법을 선택해 실천하고, 일정 기간 후 변화와 남은 과제를 다시 확인합니다.']
     ]);
     paragraph(process,'출생기반 분석을 먼저 마친 뒤 방향을 판단합니다. 학생이 입력하는 현실자료는 출생기반 판정을 거꾸로 맞추는 자료가 아니라, 부족한 점과 보완방법을 구체화하고 실행 결과를 재확인하는 자료입니다.');
-    paragraph(process,'아래 세 사례의 원고에서 연도별 분석, 방향 판단과 실행 안내를 확인하실 수 있습니다.','research-source');host.append(process);
+    host.append(process);
     const evidence=section('실제 경험을 이렇게 기록해 보세요');
     table(evidence,'잠재적성과 실제 배움의 경험을 대조하기',['관찰할 내용','기록할 질문'],[['관심·탐색','평가가 없어도 찾아본 주제와 스스로 넓혀 본 자료는 무엇인가요?'],['지속·재도전','흥미가 줄거나 어려움이 생긴 뒤에도 다시 선택한 활동은 무엇인가요?'],['행동·결과물','문제풀이·제작·실험·설명 가운데 무엇을 완성하고 수정했나요?'],['적합·성과','잘하는 활동과 다시 하고 싶은 활동이 같은가요? 학교생활과 선택에서 어떤 차이가 나타났나요?']]);
     paragraph(evidence,'묵공 주석: 출생기반 잠재분석과 실제 행동증거를 구별한 뒤 함께 읽습니다. 외부 진로 연구는 관심·행동·선택·성과를 확인하는 과정의 참고자료로 활용하며, 출생기반 판정식의 직접 근거와는 구별합니다.','research-source');host.append(evidence);
-    paragraph(host,'세 사례에는 1년차·4년차·최종 6년차 분석이 담겨 있습니다. 실행과 재검증의 결과는 학생의 실제 기록을 통해 별도로 확인합니다.','research-source');
+    paragraph(host,'실행과 재검증의 결과는 학생의 실제 기록을 통해 별도로 확인합니다.','research-source');
   }
   function studyCase(host,id) {
     const entry=publishedCases.study.find(item=>item.id===id);
     renderDocumentExample(host,'study-case-'+id,{heading:'<사례 '+id+'>',description:entry.description});
+    if(id==='1')renderDocumentExample(host,'study-parent-guide',{
+      heading:'학부모용 설명서',
+      description:'보고서의 표지와 본문 10쪽을 순서대로 따라 읽으며, 분석 근거와 가정에서 함께 확인할 내용을 예시로 풀어 쓴 안내입니다. 전체 4쪽입니다.'
+    });
   }
   const namingProcess=[
     ['의뢰 목적과 기본정보 확인','성별, 성씨와 성씨 한자, 출생일시와 양력·음력 여부를 확인합니다. 신생아 작명인지 개명인지, 현재 이름이 있는지, 가족이 희망하는 이름과 담고 싶은 뜻도 함께 살펴봅니다.'],
@@ -439,6 +452,6 @@
     ].forEach(([title,url])=>{const item=el('li'),link=el('a','',title);link.href=url;item.append(link);list.append(item);});
     sectionNode.append(heading,list);host.append(sectionNode);
   }
-  function renderArticle(container,key) {const article=el('div','research-article research-'+key.split('/')[0]);({mentoring:renderMentoring,'mentoring/season-length':renderMentoring,'mentoring/seasonal-terms':renderSeasonalTerms,'mentoring/seasonal-foods':renderSeasonalFoods,study,naming,timing,'study/1':host=>studyCase(host,'1'),'study/2':host=>studyCase(host,'2'),'study/3':host=>studyCase(host,'3'),'timing/1':timingCase1})[key](article);container.append(article);}
+  function renderArticle(container,key) {const article=el('div','research-article research-'+key.split('/')[0]);({mentoring:renderMentoring,'mentoring/season-length':renderMentoring,'mentoring/seasonal-terms':renderSeasonalTerms,'mentoring/seasonal-foods':renderSeasonalFoods,study,naming,timing,'study/1':host=>studyCase(host,'1'),'study/2':host=>studyCase(host,'2'),'timing/1':timingCase1})[key](article);container.append(article);}
   window.MukgongResearch=Object.freeze({profiles,renderArticle,renderMentoringIndex});
 })();
