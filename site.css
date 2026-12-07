@@ -48,6 +48,7 @@
 .board-notices .notice-number{font-size:18px}
 .board-notices .notice-empty{padding:18px;border:1px solid var(--line);border-radius:10px;background:#f7fbfd;font-size:22.5px}
 .notice-date{font-size:19.5px;color:var(--muted);margin:0 0 15px!important}
+.notice-cover{display:block;width:min(100%,340px);height:auto;margin:0 auto 24px}
 .notice-back{display:inline-block;margin-top:18px;font-size:21px}
 /* 묵공 주석: 고전연구 목록과 본문. 표는 모바일에서 영역 안으로 좌우 스크롤합니다. */
 .classic-list{display:grid;gap:13.5px}
