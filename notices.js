@@ -116,6 +116,20 @@
       },
       "묵공오행연구소"
     ]
+  }, {
+    id:'monthly-calendar-2027',
+    title:'2027년도 월별 달력',
+    date:'2026-12-10',
+    calendar:{
+      year:2027,
+      pdf:'assets/public-pdfs/2027-jeongmi-monthly-calendar.pdf',
+      downloadName:'2027_묵공오행연구소_표준달력.pdf',
+      title:'묵공오행연구소 2027년도 표준달력'
+    },
+    paragraphs:[
+      '묵공오행연구소의 2027년도 정미년 월별 표준달력입니다. 아래에서 해당 월의 달력을 바로 확인하실 수 있으며, 전체 12개월 PDF를 내려받아 사용하실 수 있습니다.',
+      '달력 미리보기는 한국 시간 기준으로 월이 바뀌면 자동으로 해당 월 달력으로 이동합니다. 2027년이 시작되기 전에는 1월 달력을 표시합니다.'
+    ]
   }];
   // 새 공지는 기존 항목 뒤에 추가해 번호가 이어지도록 순서를 유지합니다.
   const ordered = [...entries];
@@ -198,6 +212,52 @@
         lead.textContent = paragraph.lead;p.append(lead, paragraph.text);container.append(p);
       }
     });
+    if (entry.calendar) {
+      const calendar = entry.calendar;
+      const section = document.createElement('section');
+      section.className = 'notice-calendar';
+      const now = new Date();
+      const currentYear = Number(new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', year:'numeric'}).format(now));
+      const currentMonth = Number(new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', month:'numeric'}).format(now));
+      let page = currentYear < calendar.year ? 1 : currentYear > calendar.year ? 12 : currentMonth;
+      const monthLabel = `${calendar.year}년 ${page}월 달력`;
+      const heading = document.createElement('h2');
+      heading.className = 'notice-calendar-title';
+      heading.textContent = monthLabel;
+      section.append(heading);
+      const frame = document.createElement('iframe');
+      frame.className = 'notice-calendar-frame';
+      frame.title = monthLabel + ' 미리보기';
+      frame.loading = 'eager';
+      frame.src = `${calendar.pdf}#page=${page}&zoom=page-width&toolbar=0&navpanes=0`;
+      section.append(frame);
+      window.setInterval(() => {
+        const parts = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', year:'numeric', month:'numeric'}).formatToParts(new Date());
+        const values = Object.fromEntries(parts.filter(part => part.type === 'year' || part.type === 'month').map(part => [part.type, Number(part.value)]));
+        const nextPage = values.year < calendar.year ? 1 : values.year > calendar.year ? 12 : values.month;
+        if (nextPage === page) return;
+        page = nextPage;
+        const nextLabel = `${calendar.year}년 ${page}월 달력`;
+        heading.textContent = nextLabel;
+        frame.title = nextLabel + ' 미리보기';
+        frame.src = `${calendar.pdf}#page=${page}&zoom=page-width&toolbar=0&navpanes=0`;
+      }, 60000);
+      const actions = document.createElement('nav');
+      actions.className = 'notice-calendar-actions';
+      actions.setAttribute('aria-label', '2027년도 달력 파일');
+      const open = document.createElement('a');
+      open.href = calendar.pdf;
+      open.target = '_blank';
+      open.rel = 'noopener noreferrer';
+      open.textContent = '전체 달력 PDF 보기';
+      const download = document.createElement('a');
+      download.href = calendar.pdf;
+      download.download = calendar.downloadName;
+      download.textContent = '2027년도 달력 다운로드';
+      actions.append(open, download);
+      section.append(actions);
+      container.append(section);
+    }
     const back = document.createElement('a');back.className = 'notice-back';back.href = 'content.html#board';back.textContent = '← 공지사항 전체 보기';container.append(back);
   }
   window.MukgongNotices = Object.freeze({entries:ordered,renderList,renderDetail});

@@ -684,3 +684,12 @@ body.mentoring-article-page .detail-copy .mentoring-article{margin-top:74px}
 .publishing-file-link:hover{background:#eaf4f5}
 .publishing-file-link:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @media(max-width:600px){.publishing-cover{max-width:320px}.publishing-file-link{font-size:18px}}
+
+/* 묵공 주석: 2027 표준달력 공지에서 한국 시간 기준 월별 PDF 미리보기를 표시합니다. */
+.notice-calendar{margin:24px 0 30px;padding:14px;border:1px solid #cbdce6;border-radius:10px;background:#f7fbfd}
+.notice-calendar-title{margin:0 0 12px!important;font-size:25px!important}
+.notice-calendar-frame{display:block;width:100%;height:min(72vw,800px);min-height:560px;border:1px solid #dbe6ed;border-radius:6px;background:#fff}
+.notice-calendar-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.notice-calendar-actions a{display:inline-flex;align-items:center;min-height:42px;padding:6px 12px;border:1px solid #b5d5df;border-radius:7px;background:#fff;color:var(--teal)!important;font-size:18px;font-weight:700;text-decoration:none!important}
+.notice-calendar-actions a:hover{background:#eaf5f8}
+@media(max-width:600px){.notice-calendar{padding:9px;margin:20px 0}.notice-calendar-title{font-size:21px!important}.notice-calendar-frame{height:680px;min-height:0}.notice-calendar-actions a{font-size:16px;min-height:38px}}
